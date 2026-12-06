@@ -2,7 +2,7 @@ package util;
 
 import java.text.Normalizer;
 
-public class FormatadorEntrada {
+public class StringUtils {
 
     public static String formatarEspacos(String entrada){
         if(entrada == null){
@@ -26,5 +26,13 @@ public class FormatadorEntrada {
 
     public static String formatarParaArquivo(String entrada){
         return formatarAcentos(entrada).replaceAll("\\s+","").toUpperCase();
+    }
+
+    public static boolean possuiMinimoDePalavras(String texto, int qtdMinima){
+        if (texto == null || texto.trim().isEmpty()) {
+            return false;
+        }
+        String[] palavras = texto.strip().split("\\s+");
+        return palavras.length >= qtdMinima;
     }
 }
