@@ -54,4 +54,26 @@ public class PetValidator {
 
         return String.valueOf(peso);
     }
+
+    public static String validarIdade(String idadeIn) {
+        String idadeFormatado = StringUtils.formatarDecimal(idadeIn);
+
+        if (idadeFormatado.isEmpty()) {
+            return Pet.NAO_INFORMADO;
+        }
+
+        double idade;
+        try {
+            idade = Double.parseDouble(idadeFormatado);
+
+        } catch (NumberFormatException e) {
+            throw new DadosInvalidoException("Erro: Digite um valor numérico válido para idade.");
+        }
+
+        if (!(idade > 0 && idade <= 20)) {
+            throw new DadosInvalidoException("Erro: A idade deve ser maior que 0 e de no máximo 20 anos.");
+        }
+
+        return String.valueOf(idade);
+    }
 }
