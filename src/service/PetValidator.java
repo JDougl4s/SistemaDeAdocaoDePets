@@ -1,5 +1,6 @@
 package service;
 
+import enums.SexoPet;
 import enums.TipoPet;
 import exceptions.DadosInvalidoException;
 import model.Pet;
@@ -91,5 +92,20 @@ public class PetValidator {
             throw new DadosInvalidoException("Erro: São aceitos somente Cachorros e Gatos.");
         }
         return tipo;
+    }
+
+    public static SexoPet validarSexoPet(String sexoIn) {
+        String sexoFormatado = StringUtils.formatarParaBuscaEmMaiusculo(sexoIn);
+
+        if (sexoFormatado.isEmpty()) {
+            throw new DadosInvalidoException("Erro: O Sexo do pet é obrigatório.");
+        }
+
+        SexoPet sexo = SexoPet.buscarPorDescricao(sexoFormatado);
+
+        if (sexo == null) {
+            throw new DadosInvalidoException("Erro: São aceitos somente Macho e Fêmea.");
+        }
+        return sexo;
     }
 }
