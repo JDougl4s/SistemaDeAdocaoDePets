@@ -1,5 +1,6 @@
 package service;
 
+import enums.TipoPet;
 import exceptions.DadosInvalidoException;
 import model.Pet;
 import util.StringUtils;
@@ -75,5 +76,20 @@ public class PetValidator {
         }
 
         return String.valueOf(idade);
+    }
+
+    public static TipoPet validarTipoPet(String tipoIn) {
+        String tipoFormatado = StringUtils.formatarParaBuscaEmMaiusculo(tipoIn);
+
+        if (tipoFormatado.isEmpty()) {
+            throw new DadosInvalidoException("Erro: O Tipo do pet é obrigatório.");
+        }
+
+        TipoPet tipo = TipoPet.buscarPorDescricao(tipoFormatado);
+
+        if (tipo == null) {
+            throw new DadosInvalidoException("Erro: São aceitos somente Cachorros e Gatos.");
+        }
+        return tipo;
     }
 }

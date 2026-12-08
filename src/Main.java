@@ -21,19 +21,19 @@ public class Main {
 
             System.out.print("Escolha uma opção: ");
             int opcao = 0;
-            try{
+            try {
                 opcao = Integer.parseInt(sc.nextLine());
 
                 if (opcao <= 0 || opcao > 6) {
                     throw new OpcaoInvalidaException("Erro: Digite apenas opções de 1 a 6.");
                 }
-            }catch (NumberFormatException e){
+            } catch (NumberFormatException e) {
                 System.out.println("Erro: Entrada inválida! Digite apenas números.");
-            }catch (OpcaoInvalidaException e){
+            } catch (OpcaoInvalidaException e) {
                 System.out.println(e.getMessage());
             }
 
-            switch (opcao){
+            switch (opcao) {
                 case 6:
                     loop01 = false;
                     System.out.println("Encerrando sistema...");
