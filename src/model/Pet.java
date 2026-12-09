@@ -4,7 +4,6 @@ import enums.SexoPet;
 import enums.TipoPet;
 
 public class Pet {
-    public static final String NAO_INFORMADO = "NÃO INFORMADO";
     private String nome;
     private String sobrenome;
     private TipoPet tipoPet;

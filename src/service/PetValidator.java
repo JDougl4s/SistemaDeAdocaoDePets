@@ -3,18 +3,17 @@ package service;
 import enums.SexoPet;
 import enums.TipoPet;
 import exceptions.DadosInvalidoException;
-import model.Pet;
+import util.ConstantUtils;
 import util.StringUtils;
 
 public class PetValidator {
-    public static final String REGEX_CARACTERES_PERMITIDOS = "^(?=.*\\p{L})[\\p{L} '-]+$";
 
     public static String[] validarNomeSobrenome(String nomeCompletoIn) {
         String nomeCompletoFormatado = StringUtils.formatarEspacos(nomeCompletoIn);
 
         if (nomeCompletoFormatado.isEmpty()) {
-            return new String[]{Pet.NAO_INFORMADO, ""};
-        } else if (!nomeCompletoFormatado.matches(REGEX_CARACTERES_PERMITIDOS)) {
+            return new String[]{ConstantUtils.NAO_INFORMADO, ""};
+        } else if (!nomeCompletoFormatado.matches(ConstantUtils.REGEX_TEXTO_ALFABETICO)) {
             throw new DadosInvalidoException("Erro: Digite apenas letras, acentos e espaços");
         } else if (!StringUtils.possuiMinimoDePalavras(nomeCompletoFormatado, 2)) {
             throw new DadosInvalidoException("Erro: Digite nome e sobrenome.");
@@ -27,8 +26,8 @@ public class PetValidator {
         String racaFormatado = StringUtils.formatarEspacos(racaIn);
 
         if (racaFormatado.isEmpty()) {
-            return Pet.NAO_INFORMADO;
-        } else if (!racaFormatado.matches(REGEX_CARACTERES_PERMITIDOS)) {
+            return ConstantUtils.NAO_INFORMADO;
+        } else if (!racaFormatado.matches(ConstantUtils.REGEX_TEXTO_ALFABETICO)) {
             throw new DadosInvalidoException("Erro: Digite apenas letras, acentos, hífen e espaços");
         }
 
@@ -39,7 +38,7 @@ public class PetValidator {
         String pesoFormatado = StringUtils.formatarDecimal(pesoIn);
 
         if (pesoFormatado.isEmpty()) {
-            return Pet.NAO_INFORMADO;
+            return ConstantUtils.NAO_INFORMADO;
         }
 
         double peso;
@@ -61,7 +60,7 @@ public class PetValidator {
         String idadeFormatado = StringUtils.formatarDecimal(idadeIn);
 
         if (idadeFormatado.isEmpty()) {
-            return Pet.NAO_INFORMADO;
+            return ConstantUtils.NAO_INFORMADO;
         }
 
         double idade;
