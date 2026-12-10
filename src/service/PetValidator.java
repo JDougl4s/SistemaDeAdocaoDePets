@@ -3,6 +3,7 @@ package service;
 import enums.SexoPet;
 import enums.TipoPet;
 import exceptions.DadosInvalidoException;
+import model.Endereco;
 import util.ConstantUtils;
 import util.StringUtils;
 
@@ -106,5 +107,13 @@ public class PetValidator {
             throw new DadosInvalidoException("Erro: São aceitos somente Macho e Fêmea.");
         }
         return sexo;
+    }
+
+    public static Endereco validarEndereco(String ruaIn, String numeroIn, String cidadeIn) {
+        String rua = EnderecoValidator.validarRua(ruaIn);
+        String numero = EnderecoValidator.validarNumero(numeroIn);
+        String cidade = EnderecoValidator.validarCidade(cidadeIn);
+
+        return new Endereco(rua, numero, cidade);
     }
 }

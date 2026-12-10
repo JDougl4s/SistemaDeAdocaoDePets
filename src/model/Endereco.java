@@ -5,6 +5,12 @@ public class Endereco {
     private String numeroCasa;
     private String cidade;
 
+    public Endereco(String rua, String numeroCasa, String cidade) {
+        this.rua = rua;
+        this.numeroCasa = numeroCasa;
+        this.cidade = cidade;
+    }
+
     public String getRua() {
         return rua;
     }
