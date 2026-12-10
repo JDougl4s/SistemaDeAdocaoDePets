@@ -39,8 +39,7 @@ public class Main {
                     System.out.println("Encerrando sistema...");
                     break;
                 case 1:
-                    GerenciadorFormulario form = new GerenciadorFormulario();
-                    form.leitorFormulario();
+                    GerenciadorFormulario.leitorFormulario();
                     break;
                 case 2:
                     break;
