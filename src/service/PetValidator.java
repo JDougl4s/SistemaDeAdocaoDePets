@@ -14,7 +14,7 @@ public class PetValidator {
 
         if (nomeCompletoFormatado.isEmpty()) {
             return new String[]{ConstantUtils.NAO_INFORMADO, ""};
-        } else if (!nomeCompletoFormatado.matches(ConstantUtils.REGEX_TEXTO_ALFABETICO)) {
+        } else if (!nomeCompletoFormatado.matches(ConstantUtils.REGEX_NOME)) {
             throw new DadosInvalidoException("Erro: Digite apenas letras, acentos e espaços");
         } else if (!StringUtils.possuiMinimoDePalavras(nomeCompletoFormatado, 2)) {
             throw new DadosInvalidoException("Erro: Digite nome e sobrenome.");
@@ -28,7 +28,7 @@ public class PetValidator {
 
         if (racaFormatado.isEmpty()) {
             return ConstantUtils.NAO_INFORMADO;
-        } else if (!racaFormatado.matches(ConstantUtils.REGEX_TEXTO_ALFABETICO)) {
+        } else if (!racaFormatado.matches(ConstantUtils.REGEX_RACA)) {
             throw new DadosInvalidoException("Erro: Digite apenas letras, acentos, hífen e espaços");
         }
 

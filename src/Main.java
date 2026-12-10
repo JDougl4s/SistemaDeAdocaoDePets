@@ -1,6 +1,15 @@
+import enums.SexoPet;
+import enums.TipoPet;
+import exceptions.DadosInvalidoException;
 import exceptions.OpcaoInvalidaException;
+import model.Endereco;
+import model.Pet;
 import repository.GerenciadorFormulario;
+import service.PetService;
+import service.PetValidator;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -39,7 +48,7 @@ public class Main {
                     System.out.println("Encerrando sistema...");
                     break;
                 case 1:
-                    GerenciadorFormulario.leitorFormulario();
+                    PetService.cadastrarPet(sc);
                     break;
                 case 2:
                     break;

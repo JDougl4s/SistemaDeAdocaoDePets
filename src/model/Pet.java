@@ -13,6 +13,24 @@ public class Pet {
     private String peso;
     private String raca;
 
+    public Pet(String nome, String sobrenome, TipoPet tipoPet, SexoPet sexoPet, Endereco endereco, String idade, String peso, String raca) {
+        this.nome = nome;
+        this.sobrenome = sobrenome;
+        this.tipoPet = tipoPet;
+        this.sexoPet = sexoPet;
+        this.endereco = endereco;
+        this.idade = idade;
+        this.peso = peso;
+        this.raca = raca;
+    }
+
+    public String getNomeCompleto() {
+        if (sobrenome == null || sobrenome.isBlank()) {
+            return nome;
+        }
+        return nome + " " + sobrenome;
+    }
+
     public String getNome() {
         return nome;
     }
