@@ -25,6 +25,6 @@ public class GerenciadorFormulario {
         } catch (IOException e) {
             throw new RuntimeException("Não foi possível ler o arquivo de formulário...", e);
         }
-        return perguntas;
+        return perguntas;   
     }
 }

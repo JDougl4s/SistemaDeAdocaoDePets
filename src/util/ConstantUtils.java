@@ -11,4 +11,5 @@ public class ConstantUtils {
     public static final String REGEX_RACA = "^(?=.*\\p{L})[\\p{L} -]+$";
     public static final String CIDADE_BRASIL_REGEX = "^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '\\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$";
     public static final String PATH_FORMULARIO_TXT = "data/formulario.txt";
+    public static final String PATH_PETS_CADASTRADOS = "C:\\Users\\newst\\Documents\\Programação\\maratona-java-virado-no-jiraya\\Projeto Pets\\petsCadastrados";
 }
