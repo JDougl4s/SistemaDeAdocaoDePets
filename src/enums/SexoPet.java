@@ -28,10 +28,10 @@ public enum SexoPet {
     }
 
     public static SexoPet buscarPorDescricao(String textoBusca) {
-        String buscaFormatada = StringUtils.formatarParaBuscaEmMaiusculo(textoBusca);
+        String buscaFormatada = StringUtils.formatarParaMaiusculo(textoBusca);
 
         for (SexoPet opcao : SexoPet.values()) {
-            String opcaoFormatada = StringUtils.formatarParaBuscaEmMaiusculo(opcao.getDescricao());
+            String opcaoFormatada = StringUtils.formatarParaMaiusculo(opcao.getDescricao());
             if (opcaoFormatada.equals(buscaFormatada)) {
                 return opcao;
             }

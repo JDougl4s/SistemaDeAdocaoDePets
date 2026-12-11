@@ -20,11 +20,11 @@ public class StringUtils {
         return entradaFormatada.replaceAll("\\p{M}", "");
     }
 
-    public static String formatarParaBuscaEmMinusculo(String entrada) {
+    public static String formatarParaMinusculo(String entrada) {
         return formatarAcentos(entrada).toLowerCase();
     }
 
-    public static String formatarParaBuscaEmMaiusculo(String entrada) {
+    public static String formatarParaMaiusculo(String entrada) {
         return formatarAcentos(entrada).toUpperCase();
     }
 

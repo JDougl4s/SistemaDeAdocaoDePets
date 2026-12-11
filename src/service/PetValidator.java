@@ -80,7 +80,7 @@ public class PetValidator {
     }
 
     public static TipoPet validarTipoPet(String tipoIn) {
-        String tipoFormatado = StringUtils.formatarParaBuscaEmMaiusculo(tipoIn);
+        String tipoFormatado = StringUtils.formatarParaMaiusculo(tipoIn);
 
         if (tipoFormatado.isEmpty()) {
             throw new DadosInvalidoException("Erro: O Tipo do pet é obrigatório.");
@@ -95,7 +95,7 @@ public class PetValidator {
     }
 
     public static SexoPet validarSexoPet(String sexoIn) {
-        String sexoFormatado = StringUtils.formatarParaBuscaEmMaiusculo(sexoIn);
+        String sexoFormatado = StringUtils.formatarParaMaiusculo(sexoIn);
 
         if (sexoFormatado.isEmpty()) {
             throw new DadosInvalidoException("Erro: O Sexo do pet é obrigatório.");
