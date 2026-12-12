@@ -54,7 +54,7 @@ public class PetValidator {
             throw new DadosInvalidoException("Erro: O peso deve estar entre 0.5 kg e 60 kg.");
         }
 
-        return String.valueOf(peso);
+        return String.valueOf(peso +"kg");
     }
 
     public static String validarIdade(String idadeIn) {
@@ -76,7 +76,7 @@ public class PetValidator {
             throw new DadosInvalidoException("Erro: A idade deve ser maior que 0 e de no máximo 20 anos.");
         }
 
-        return String.valueOf(idade);
+        return String.valueOf(idade+" anos");
     }
 
     public static TipoPet validarTipoPet(String tipoIn) {

@@ -11,6 +11,9 @@ public class Endereco {
         this.cidade = cidade;
     }
 
+    public String juncaoEndereco(){
+        return getRua()+", "+getNumeroCasa()+", "+getCidade();
+    }
     public String getRua() {
         return rua;
     }

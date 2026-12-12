@@ -24,6 +24,17 @@ public class Pet {
         this.raca = raca;
     }
 
+    public String formatarParaArquivo(){
+        return String.join(System.lineSeparator(),
+                "1 - "+getNomeCompleto(),
+                "2 - "+tipoPet.getDescricao(),
+                "3 - "+sexoPet.getDescricao(),
+                "4 - "+endereco.juncaoEndereco(),
+                "5 - "+getIdade(),
+                "6 - "+getPeso(),
+                "7 - "+getRaca());
+    }
+
     public String getNomeCompleto() {
         if (sobrenome == null || sobrenome.isBlank()) {
             return nome;

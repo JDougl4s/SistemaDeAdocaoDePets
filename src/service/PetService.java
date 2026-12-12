@@ -6,7 +6,7 @@ import exceptions.DadosInvalidoException;
 import model.Endereco;
 import model.Pet;
 import repository.GerenciadorFormulario;
-
+import repository.PetRepository;
 import java.util.List;
 import java.util.Scanner;
 
@@ -43,11 +43,11 @@ public class PetService {
                         break;
                     case 3:
                         System.out.println(perguntas.get(i));
-                        System.out.print("Qual a rua: \n ");
+                        System.out.print("Qual a rua: ");
                         String rua = sc.nextLine();
-                        System.out.print("Qual o número: \n ");
+                        System.out.print("Qual o número: ");
                         String numero = sc.nextLine();
-                        System.out.print("Qual a cidade: \n ");
+                        System.out.print("Qual a cidade: ");
                         String cidade = sc.nextLine();
                         endereco = PetValidator.validarEndereco(rua, numero, cidade);
                         break;
@@ -72,7 +72,7 @@ public class PetService {
 
         Pet pet = new Pet(nome, sobrenome, tipoPet, sexoPet, endereco, idade, peso, raca);
 
-        // Aqui entrará a chamada do Passo 4: PetRepository.salvar(pet);
+        PetRepository.salvar(pet);
         System.out.println("Pet cadastrado com sucesso!");
     }
 }
