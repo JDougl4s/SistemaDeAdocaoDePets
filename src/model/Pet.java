@@ -24,6 +24,12 @@ public class Pet {
         this.raca = raca;
     }
 
+    @Override
+    public String toString() {
+        return getNomeCompleto()+" - "+tipoPet.getDescricao()+" - "+sexoPet.getDescricao()+" - "
+                +endereco.juncaoEndereco()+" - "+getIdade()+" - "+getPeso()+" - "+getRaca();
+    }
+
     public String formatarParaArquivo(){
         return String.join(System.lineSeparator(),
                 "1 - "+getNomeCompleto(),

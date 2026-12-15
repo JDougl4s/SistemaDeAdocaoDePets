@@ -28,10 +28,6 @@ public class StringUtils {
         return formatarAcentos(entrada).toUpperCase();
     }
 
-    public static String formatarParaArquivo(String entrada) {
-        return formatarAcentos(entrada).replaceAll("\\s+", "").toUpperCase();
-    }
-
     public static boolean possuiMinimoDePalavras(String texto, int qtdMinima) {
         if (texto == null || texto.trim().isEmpty()) {
             return false;
