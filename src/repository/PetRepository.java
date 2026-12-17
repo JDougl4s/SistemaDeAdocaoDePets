@@ -10,6 +10,7 @@ import util.ConstantUtils;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
@@ -93,4 +94,25 @@ public class PetRepository {
                 linhasFormatadas.get(6));
         return new PetArquivo(pet, pathArquivoPet);
     }
+
+    public static List<PetArquivo> listarTodos() {
+        Path caminhoDaPasta = Path.of(ConstantUtils.PATH_PETS_CADASTRADOS);
+        List<PetArquivo> pets = new ArrayList<>();
+        if (!Files.isDirectory(caminhoDaPasta)) {
+            return pets;
+        }
+
+        try (DirectoryStream<Path> arquivos = Files.newDirectoryStream(caminhoDaPasta, "*.{txt,TXT}")) {
+            for (Path item : arquivos) {
+                if (Files.isRegularFile(item)) {
+                    pets.add(leituraArquivo(item));
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Erro ao tentar ler a pasta: " + e.getMessage(),e);
+        }
+
+        return pets;
+    }
+
 }

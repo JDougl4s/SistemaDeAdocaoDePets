@@ -5,8 +5,10 @@ import enums.TipoPet;
 import exceptions.DadosInvalidoException;
 import model.Endereco;
 import model.Pet;
+import model.PetArquivo;
 import repository.GerenciadorFormulario;
 import repository.PetRepository;
+
 import java.util.List;
 import java.util.Scanner;
 
@@ -74,5 +76,19 @@ public class PetService {
 
         PetRepository.salvar(pet);
         System.out.println("Pet cadastrado com sucesso!");
+    }
+
+    public static void listarPets() {
+        List<PetArquivo> pets = PetRepository.listarTodos();
+
+        if (pets.isEmpty()){
+            System.out.println("Nenhum pet cadastrado ainda. Utilize a opção 1 do menu para cadastrar o primeiro.");
+            return;
+        }
+        for (int i = 0; i < pets.size(); i++) {
+            PetArquivo pet = pets.get(i);
+            System.out.println(i+1+". "+pet.getDadosPets().toString());
+
+        }
     }
 }

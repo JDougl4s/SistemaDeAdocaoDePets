@@ -55,6 +55,7 @@ public class Main {
                 case 3:
                     break;
                 case 4:
+                    PetService.listarPets();
                     break;
                 case 5:
                     break;
