@@ -1,18 +1,26 @@
 package repository;
 
+import enums.SexoPet;
+import enums.TipoPet;
+import model.Endereco;
 import model.Pet;
+import model.PetArquivo;
 import util.ConstantUtils;
+
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PetRepository {
 
     public static void salvar(Pet pet) {
         Path arquivo = obterDiretorio(ConstantUtils.PATH_PETS_CADASTRADOS).resolve(gerarNomeArquivo(pet));
-        try(BufferedWriter bw = Files.newBufferedWriter(arquivo)){
+        try (BufferedWriter bw = Files.newBufferedWriter(arquivo)) {
             bw.write(pet.formatarParaArquivo());
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -39,5 +47,50 @@ public class PetRepository {
         String nomeCompletoFormat = dadosPet.getNomeCompleto().replaceAll("\\s+", "").toUpperCase();
 
         return nowFormat + "-" + nomeCompletoFormat + ".TXT";
+    }
+
+    private static PetArquivo leituraArquivo(Path pathArquivoPet) {
+        List<String> linhasArquivo;
+        try {
+            linhasArquivo = Files.readAllLines(pathArquivoPet, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        List<String> linhasFormatadas = new ArrayList<>();
+        for (String linha : linhasArquivo) {
+            linhasFormatadas.add(linha.replaceFirst(ConstantUtils.REGEX_PREFIXO_NUMERICO, ""));
+        }
+
+        if (linhasFormatadas.size() < 7) {
+            throw new IllegalStateException(
+                    "Arquivo de pet inválido ou incompleto (" + linhasFormatadas.size() + " linhas): " + pathArquivoPet.getFileName()
+            );
+        }
+
+        String nome;
+        String sobrenome;
+        if (ConstantUtils.NAO_INFORMADO.equals(linhasFormatadas.get(0))) {
+            nome = ConstantUtils.NAO_INFORMADO;
+            sobrenome = "";
+        } else {
+            String[] nomeSeparados = linhasFormatadas.get(0).split("\\s+", 2);
+            nome = nomeSeparados[0];
+            sobrenome = nomeSeparados.length > 1 ? nomeSeparados[1] : "";
+        }
+        TipoPet tipoPet = TipoPet.buscarPorDescricao(linhasFormatadas.get(1));
+        SexoPet sexoPet = SexoPet.buscarPorDescricao(linhasFormatadas.get(2));
+        Endereco endereco = Endereco.separarEndereco(linhasFormatadas.get(3));
+
+
+        Pet pet = new Pet(nome,
+                sobrenome,
+                tipoPet,
+                sexoPet,
+                endereco,
+                linhasFormatadas.get(4),
+                linhasFormatadas.get(5),
+                linhasFormatadas.get(6));
+        return new PetArquivo(pet, pathArquivoPet);
     }
 }

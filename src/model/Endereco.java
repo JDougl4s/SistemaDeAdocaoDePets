@@ -11,9 +11,15 @@ public class Endereco {
         this.cidade = cidade;
     }
 
-    public String juncaoEndereco(){
-        return getRua()+", "+getNumeroCasa()+", "+getCidade();
+    public String juncaoEndereco() {
+        return getRua() + ", " + getNumeroCasa() + ", " + getCidade();
     }
+
+    public static Endereco separarEndereco(String enderecoCompleto) {
+        String[] partes = enderecoCompleto.split(",\\s*");
+        return new Endereco(partes[0], partes[1], partes[2]);
+    }
+
     public String getRua() {
         return rua;
     }
