@@ -1,15 +1,6 @@
-import enums.SexoPet;
-import enums.TipoPet;
-import exceptions.DadosInvalidoException;
-import exceptions.OpcaoInvalidaException;
-import model.Endereco;
-import model.Pet;
-import repository.GerenciadorFormulario;
-import service.PetService;
-import service.PetValidator;
 
-import java.util.ArrayList;
-import java.util.List;
+import exceptions.OpcaoInvalidaException;
+import service.PetService;
 import java.util.Scanner;
 
 public class Main {
@@ -58,6 +49,7 @@ public class Main {
                     PetService.listarPets();
                     break;
                 case 5:
+                    PetService.buscarPorCriterio(sc);
                     break;
 
             }

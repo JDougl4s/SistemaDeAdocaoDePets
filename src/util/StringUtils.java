@@ -1,5 +1,7 @@
 package util;
 
+import exceptions.OpcaoInvalidaException;
+
 import java.text.Normalizer;
 
 public class StringUtils {
@@ -34,5 +36,22 @@ public class StringUtils {
         }
         String[] palavras = texto.strip().split("\\s+");
         return palavras.length >= qtdMinima;
+    }
+
+    public static int verificarOpcao(String opcao, int min, int max){
+        int opcaoConvertida = 0;
+        try {
+            opcaoConvertida = Integer.parseInt(opcao);
+
+            if (opcaoConvertida < min || opcaoConvertida > max) {
+                throw new OpcaoInvalidaException("Erro: Digite apenas opções "+min+" e "+max+".");
+            }
+            return opcaoConvertida;
+        } catch (NumberFormatException e) {
+            System.out.println("Erro: Entrada inválida! Digite apenas números.");
+        } catch (OpcaoInvalidaException e) {
+            System.out.println(e.getMessage());
+        }
+        return -1;
     }
 }

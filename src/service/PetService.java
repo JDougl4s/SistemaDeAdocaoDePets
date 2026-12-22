@@ -91,4 +91,13 @@ public class PetService {
 
         }
     }
+
+    public static void buscarPorCriterio(Scanner sc){
+        List<PetArquivo> pets = PetRepository.listarTodos();
+        if (pets.isEmpty()){
+            System.out.println("Nenhum pet cadastrado ainda. Utilize a opção 1 do menu para cadastrar o primeiro.");
+            return;
+        }
+        MenuInterface.menuCriterios(sc);
+    }
 }
