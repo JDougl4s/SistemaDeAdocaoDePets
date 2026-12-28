@@ -5,18 +5,18 @@ import enums.TipoPet;
 import exceptions.DadosInvalidoException;
 import model.Endereco;
 import util.ConstantUtils;
-import util.StringUtils;
+import util.Utils;
 
 public class PetValidator {
 
     public static String[] validarNomeSobrenome(String nomeCompletoIn) {
-        String nomeCompletoFormatado = StringUtils.formatarEspacos(nomeCompletoIn);
+        String nomeCompletoFormatado = Utils.formatarEspacos(nomeCompletoIn);
 
         if (nomeCompletoFormatado.isEmpty()) {
             return new String[]{ConstantUtils.NAO_INFORMADO, ""};
         } else if (!nomeCompletoFormatado.matches(ConstantUtils.REGEX_NOME)) {
             throw new DadosInvalidoException("Erro: Digite apenas letras, acentos e espaços");
-        } else if (!StringUtils.possuiMinimoDePalavras(nomeCompletoFormatado, 2)) {
+        } else if (!Utils.possuiMinimoDePalavras(nomeCompletoFormatado, 2)) {
             throw new DadosInvalidoException("Erro: Digite nome e sobrenome.");
         }
 
@@ -24,7 +24,7 @@ public class PetValidator {
     }
 
     public static String validarRaca(String racaIn) {
-        String racaFormatado = StringUtils.formatarEspacos(racaIn);
+        String racaFormatado = Utils.formatarEspacos(racaIn);
 
         if (racaFormatado.isEmpty()) {
             return ConstantUtils.NAO_INFORMADO;
@@ -36,7 +36,7 @@ public class PetValidator {
     }
 
     public static String validarPeso(String pesoIn) {
-        String pesoFormatado = StringUtils.formatarDecimal(pesoIn);
+        String pesoFormatado = Utils.formatarDecimal(pesoIn);
 
         if (pesoFormatado.isEmpty()) {
             return ConstantUtils.NAO_INFORMADO;
@@ -58,7 +58,7 @@ public class PetValidator {
     }
 
     public static String validarIdade(String idadeIn) {
-        String idadeFormatado = StringUtils.formatarDecimal(idadeIn);
+        String idadeFormatado = Utils.formatarDecimal(idadeIn);
 
         if (idadeFormatado.isEmpty()) {
             return ConstantUtils.NAO_INFORMADO;
@@ -80,7 +80,7 @@ public class PetValidator {
     }
 
     public static TipoPet validarTipoPet(String tipoIn) {
-        String tipoFormatado = StringUtils.formatarParaMaiusculo(tipoIn);
+        String tipoFormatado = Utils.formatarParaMaiusculo(tipoIn);
 
         if (tipoFormatado.isEmpty()) {
             throw new DadosInvalidoException("Erro: O Tipo do pet é obrigatório.");
@@ -95,7 +95,7 @@ public class PetValidator {
     }
 
     public static SexoPet validarSexoPet(String sexoIn) {
-        String sexoFormatado = StringUtils.formatarParaMaiusculo(sexoIn);
+        String sexoFormatado = Utils.formatarParaMaiusculo(sexoIn);
 
         if (sexoFormatado.isEmpty()) {
             throw new DadosInvalidoException("Erro: O Sexo do pet é obrigatório.");

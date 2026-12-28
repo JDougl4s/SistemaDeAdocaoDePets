@@ -1,6 +1,6 @@
 package enums;
 
-import util.StringUtils;
+import util.Utils;
 
 public enum TipoPet {
     CACHORRO(1,"Cachorro"),
@@ -28,10 +28,10 @@ public enum TipoPet {
     }
 
     public static TipoPet buscarPorDescricao(String textoBusca) {
-        String buscaFormatada = StringUtils.formatarParaMaiusculo(textoBusca);
+        String buscaFormatada = Utils.formatarParaMaiusculo(textoBusca);
 
         for (TipoPet opcao : TipoPet.values()) {
-            String opcaoFormatada = StringUtils.formatarParaMaiusculo(opcao.getDescricao());
+            String opcaoFormatada = Utils.formatarParaMaiusculo(opcao.getDescricao());
             if (opcaoFormatada.equals(buscaFormatada)) {
                 return opcao;
             }

@@ -2,12 +2,12 @@ package service;
 
 import exceptions.DadosInvalidoException;
 import util.ConstantUtils;
-import util.StringUtils;
+import util.Utils;
 
 public class EnderecoValidator {
 
     public static String validarRua(String ruaIn) {
-        String ruaFormatada = StringUtils.formatarEspacos(ruaIn);
+        String ruaFormatada = Utils.formatarEspacos(ruaIn);
 
         if (ruaFormatada.isEmpty()) {
             throw new DadosInvalidoException("Erro: A rua é obrigatória.");
@@ -17,7 +17,7 @@ public class EnderecoValidator {
     }
 
     public static String validarNumero(String numeroIn) {
-        String numeroFormatado = StringUtils.formatarEspacos(numeroIn);
+        String numeroFormatado = Utils.formatarEspacos(numeroIn);
 
         if (numeroFormatado.isEmpty()) {
             return ConstantUtils.NAO_INFORMADO;
@@ -30,7 +30,7 @@ public class EnderecoValidator {
     }
 
     public static String validarCidade(String cidadeIn) {
-        String cidadeFormatada = StringUtils.formatarEspacos(cidadeIn);
+        String cidadeFormatada = Utils.formatarEspacos(cidadeIn);
 
         if (cidadeFormatada.isEmpty()) {
             throw new DadosInvalidoException("Erro: A Cidade é obrigatória.");

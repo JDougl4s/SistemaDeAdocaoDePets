@@ -4,7 +4,7 @@ import exceptions.OpcaoInvalidaException;
 
 import java.text.Normalizer;
 
-public class StringUtils {
+public class Utils {
 
     public static String formatarEspacos(String entrada) {
         if (entrada == null) {
@@ -41,7 +41,7 @@ public class StringUtils {
     public static int verificarOpcao(String opcao, int min, int max){
         int opcaoConvertida = 0;
         try {
-            opcaoConvertida = Integer.parseInt(opcao);
+            opcaoConvertida = Integer.parseInt(opcao.trim());
 
             if (opcaoConvertida < min || opcaoConvertida > max) {
                 throw new OpcaoInvalidaException("Erro: Digite apenas opções "+min+" e "+max+".");
@@ -53,5 +53,11 @@ public class StringUtils {
             System.out.println(e.getMessage());
         }
         return -1;
+    }
+
+    public static void verificarCriterios(int primeiroCriterio, int segundoCriterio){
+        if (segundoCriterio == primeiroCriterio){
+            throw new OpcaoInvalidaException("Erro: Esse critério ja foi escolhido, tente outro");
+        }
     }
 }
