@@ -1,5 +1,6 @@
 package service;
 
+import exceptions.DadosInvalidoException;
 import exceptions.OpcaoInvalidaException;
 import util.Utils;
 
@@ -19,9 +20,9 @@ public class MenuService {
 
             if (criterioObrigatorio != -1) {
                 continuar = false;
-                if (criterioObrigatorio == 1){
+                if (criterioObrigatorio == 1) {
                     filtros.put(0, "Cachorro");
-                }  else {
+                } else {
                     filtros.put(0, "Gato");
                 }
             }
@@ -53,7 +54,7 @@ public class MenuService {
 
                         if (criterio1 != -1) {
                             continuar = false;
-                            String valor1 = valorCriterio(criterio1,sc);
+                            String valor1 = valorCriterio(criterio1, sc);
                             filtros.put(criterio1, valor1);
                         }
                     }
@@ -90,7 +91,7 @@ public class MenuService {
                                     try {
                                         Utils.verificarCriterios(criterio1, criterio2);
                                         continuar = false;
-                                        String valor2 = valorCriterio(criterio2,sc);
+                                        String valor2 = valorCriterio(criterio2, sc);
                                         filtros.put(criterio2, valor2);
                                     } catch (OpcaoInvalidaException e) {
                                         System.out.println(e.getMessage());
@@ -113,33 +114,39 @@ public class MenuService {
 
         boolean solicitarNovamente = true;
         String valor = "";
-        while(solicitarNovamente){
-            if (criterio == 1){
-                System.out.print("Digite o Nome ou Sobrenome do pet: ");
-            }else if (criterio == 2){
-                System.out.print("Digite o Sexo (Macho/Fêmea) do pet: ");
-            }else if (criterio == 3){
-                System.out.print("Digite a Idade do pet: ");
-            }else if (criterio == 4){
-                System.out.print("Digite o Peso (em Kg) do pet: ");
-            }else if (criterio == 5){
-                System.out.print("Digite a Raça do pet: ");
-            }else if (criterio == 6){
-                System.out.print("Digite o Endereço do pet: ");
-            }
-
-
+        while (solicitarNovamente) {
             try {
-                valor = sc.nextLine().trim();
+                if (criterio == 1) {
+                    System.out.print("Digite o Nome ou Sobrenome do pet: ");
+                    valor = sc.nextLine().trim();
+                } else if (criterio == 2) {
+                    System.out.print("Digite o Sexo (Macho/Fêmea) do pet: ");
+                    valor = sc.nextLine().trim();
+                } else if (criterio == 3) {
+                    System.out.print("Digite a Idade (em anos) do pet: ");
+                    valor = FiltrosValidator.validarFiltroIdade(sc.nextLine().trim());
+                } else if (criterio == 4) {
+                    System.out.print("Digite o Peso (em Kg) do pet: ");
+                    valor = FiltrosValidator.validarFiltroPeso(sc.nextLine().trim());
+                } else if (criterio == 5) {
+                    System.out.print("Digite a Raça do pet: ");
+                    valor = sc.nextLine().trim();
+                } else if (criterio == 6) {
+                    System.out.print("Digite o Endereço (rua, número ou cidade) do pet: ");
+                    valor = sc.nextLine().trim();
+                }
+
                 if (valor.isBlank()) {
-                    throw new OpcaoInvalidaException("Erro: Entrada vazia! Digite novamente.");
-                }else{
+                    System.out.println("Erro: Entrada vazia! Digite novamente.");
+                } else {
                     solicitarNovamente = false;
                 }
 
-            } catch (OpcaoInvalidaException e) {
+            } catch (OpcaoInvalidaException | DadosInvalidoException e) {
                 System.out.println(e.getMessage());
             }
+
+
         }
 
         return valor;

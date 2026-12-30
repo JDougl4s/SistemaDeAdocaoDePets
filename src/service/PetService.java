@@ -9,6 +9,7 @@ import model.PetArquivo;
 import repository.GerenciadorFormulario;
 import repository.PetRepository;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 public class PetService {
@@ -97,6 +98,7 @@ public class PetService {
             System.out.println("Nenhum pet cadastrado ainda. Utilize a opção 1 do menu para cadastrar o primeiro.");
             return;
         }
-        MenuService.menuCriterios(sc);
+        Map<Integer, String> filtros = MenuService.menuCriterios(sc);
+
     }
 }
