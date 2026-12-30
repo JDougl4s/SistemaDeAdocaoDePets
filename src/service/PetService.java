@@ -8,7 +8,6 @@ import model.Pet;
 import model.PetArquivo;
 import repository.GerenciadorFormulario;
 import repository.PetRepository;
-
 import java.util.List;
 import java.util.Scanner;
 
@@ -98,6 +97,6 @@ public class PetService {
             System.out.println("Nenhum pet cadastrado ainda. Utilize a opção 1 do menu para cadastrar o primeiro.");
             return;
         }
-        MenuInterface.menuCriterios(sc);
+        MenuService.menuCriterios(sc);
     }
 }
