@@ -1,8 +1,11 @@
 package util;
-
 import exceptions.OpcaoInvalidaException;
+import model.PetArquivo;
 
 import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 public class Utils {
 
@@ -60,4 +63,5 @@ public class Utils {
             throw new OpcaoInvalidaException("Erro: Esse critério ja foi escolhido, tente outro");
         }
     }
+
 }
