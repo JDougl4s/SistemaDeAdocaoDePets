@@ -102,107 +102,104 @@ public class PetService {
             System.out.println("Nenhum pet cadastrado ainda. Utilize a opção 1 do menu para cadastrar o primeiro.");
             return;
         }
-        Map<Integer, String> filtros = MenuService.menuCriterios(sc);
-        List<PetArquivo> petsEncontrados = new ArrayList<>();
+        List<PetArquivo> petsEncontrados = filtrarPets(petsCadastrados, MenuService.menuCriterios(sc));
 
-        for (PetArquivo pet : petsCadastrados) {
-            boolean atendeTodosFiltros = true;
-
-            for (int criterio : filtros.keySet()) {
-                String valorFiltro = filtros.get(criterio);
-
-                if (criterio == 0) {
-                    String tipoPet = pet.getDadosPets().getTipoPet().toString();
-                    if (!Utils.formatarAcentos(tipoPet.toLowerCase())
-                            .equals(Utils.formatarAcentos(valorFiltro.toLowerCase()))) {
-                        atendeTodosFiltros = false;
-                        break;
-                    }
-                } else if (criterio == 1) {
-                    String nomeCompleto = pet.getDadosPets().getNomeCompleto();
-                    if (ConstantUtils.NAO_INFORMADO.equals(nomeCompleto)) {
-                        atendeTodosFiltros = false;
-                        break;
-                    } else if (!Utils.formatarAcentos(nomeCompleto.toLowerCase())
-                            .contains(Utils.formatarAcentos(valorFiltro.toLowerCase()))) {
-                        atendeTodosFiltros = false;
-                        break;
-                    }
-                } else if (criterio == 2) {
-                    String sexoPet = pet.getDadosPets().getSexoPet().toString();
-                    if (!Utils.formatarAcentos(sexoPet.toLowerCase())
-                            .equals(Utils.formatarAcentos(valorFiltro.toLowerCase()))) {
-                        atendeTodosFiltros = false;
-                        break;
-                    }
-                } else if (criterio == 3) {
-                    String idadePet = pet.getDadosPets().getIdade();
-                    if (!Utils.formatarAcentos(idadePet.toLowerCase())
-                            .equals(Utils.formatarAcentos(valorFiltro.toLowerCase()))) {
-                        atendeTodosFiltros = false;
-                        break;
-                    }
-                } else if (criterio == 4) {
-                    String pesoPet = pet.getDadosPets().getPeso();
-                    if (!Utils.formatarAcentos(pesoPet.toLowerCase())
-                            .equals(Utils.formatarAcentos(valorFiltro.toLowerCase()))) {
-                        atendeTodosFiltros = false;
-                        break;
-                    }
-                } else if (criterio == 5) {
-                    String racaPet = pet.getDadosPets().getRaca();
-                    if (ConstantUtils.NAO_INFORMADO.equals(racaPet)) {
-                        atendeTodosFiltros = false;
-                        break;
-                    } else if (!Utils.formatarAcentos(racaPet.toLowerCase())
-                            .contains(Utils.formatarAcentos(valorFiltro.toLowerCase()))) {
-                        atendeTodosFiltros = false;
-                        break;
-                    }
-                } else if (criterio == 6) {
-
-                    String ruaPet = pet.getDadosPets().getEndereco().getRua();
-                    String numeroPet = pet.getDadosPets().getEndereco().getNumeroCasa();
-                    String cidadePet = pet.getDadosPets().getEndereco().getCidade();
-
-                    boolean atendeCriterioEndereco = false;
-
-                    if (Utils.formatarAcentos(ruaPet.toLowerCase())
-                            .contains(Utils.formatarAcentos(valorFiltro.toLowerCase()))) {
-                        atendeCriterioEndereco = true;
-                    }
-
-                    if (!ConstantUtils.NAO_INFORMADO.equals(numeroPet)
-                            && Utils.formatarAcentos(numeroPet.toLowerCase())
-                            .contains(Utils.formatarAcentos(valorFiltro.toLowerCase()))) {
-                        atendeCriterioEndereco = true;
-                    }
-
-                    if (Utils.formatarAcentos(cidadePet.toLowerCase())
-                            .contains(Utils.formatarAcentos(valorFiltro.toLowerCase()))) {
-                        atendeCriterioEndereco = true;
-                    }
-
-                    if (!atendeCriterioEndereco) {
-                        atendeTodosFiltros = false;
-                        break;
-                    }
-                }
-
-            }
-            if (atendeTodosFiltros) {
-                petsEncontrados.add(pet);
-            }
-        }
         if (petsEncontrados.isEmpty()) {
             System.out.println("Nenhum pet encontrado com os critérios informados.");
         } else {
             System.out.println("========== PETS ENCONTRADOS ==========");
             int cont = 1;
             for (PetArquivo pet : petsEncontrados) {
-                System.out.println(cont+". "+pet.getDadosPets().toString());
+                System.out.println(cont + ". " + pet.getDadosPets().toString());
                 cont++;
             }
         }
+    }
+
+    public static List<PetArquivo> filtrarPets(List<PetArquivo> petsCadastrados,
+                                               Map<Integer, String> filtros) {
+        List<PetArquivo> petsEncontrados = new ArrayList<>();
+
+        for (PetArquivo pet : petsCadastrados) {
+
+            boolean atendeTodosFiltros = true;
+            for (int criterio : filtros.keySet()) {
+                String valorFiltro = filtros.get(criterio);
+                switch (criterio) {
+                    case 0:
+                        String tipoPet = pet.getDadosPets().getTipoPet().toString();
+                        atendeTodosFiltros = verificarCriterio(criterio, valorFiltro, tipoPet);
+                        break;
+
+                    case 1:
+                        String nomeCompleto = pet.getDadosPets().getNomeCompleto();
+                        atendeTodosFiltros = verificarCriterio(criterio, valorFiltro, nomeCompleto);
+                        break;
+                    case 2:
+                        String sexoPet = pet.getDadosPets().getSexoPet().toString();
+                        atendeTodosFiltros = verificarCriterio(criterio, valorFiltro, sexoPet);
+                        break;
+
+                    case 3:
+                        String idadePet = pet.getDadosPets().getIdade();
+                        atendeTodosFiltros = verificarCriterio(criterio, valorFiltro, idadePet);
+                        break;
+
+                    case 4:
+                        String pesoPet = pet.getDadosPets().getPeso();
+                        atendeTodosFiltros = verificarCriterio(criterio, valorFiltro, pesoPet);
+                        break;
+
+                    case 5:
+                        String racaPet = pet.getDadosPets().getRaca();
+                        atendeTodosFiltros = verificarCriterio(criterio, valorFiltro, racaPet);
+                        break;
+                    case 6:
+                        String ruaPet = pet.getDadosPets().getEndereco().getRua();
+                        String numeroPet = pet.getDadosPets().getEndereco().getNumeroCasa();
+                        String cidadePet = pet.getDadosPets().getEndereco().getCidade();
+
+                        boolean atendeCriterioEndereco = verificarCriterio(criterio, valorFiltro, ruaPet)
+                                || (!verificarConstante(numeroPet) && verificarCriterio(criterio, valorFiltro, numeroPet))
+                                || verificarCriterio(criterio, valorFiltro, cidadePet);
+
+                        if (!atendeCriterioEndereco) {
+                            atendeTodosFiltros = false;
+                        }
+                        break;
+
+                }
+                if (!atendeTodosFiltros) {
+                    break;
+                }
+            }
+            if (atendeTodosFiltros) {
+                petsEncontrados.add(pet);
+            }
+        }
+        return petsEncontrados;
+    }
+
+    private static String normalizarTexto(String texto) {
+        if (texto == null) {
+            return "";
+        }
+        return Utils.formatarAcentos(texto.trim().toLowerCase());
+    }
+
+    private static boolean verificarConstante(String campo) {
+        return ConstantUtils.NAO_INFORMADO.equals(campo);
+    }
+
+    private static boolean verificarCriterio(int opcao, String valorFiltro, String campo) {
+        String filtroNormalizado = normalizarTexto(valorFiltro);
+        if (opcao == 0 || opcao == 2 || opcao == 3 || opcao == 4) {
+            return normalizarTexto(campo).equals(filtroNormalizado);
+        } else if (opcao == 1 || opcao == 5) {
+            return !verificarConstante(campo) && normalizarTexto(campo).contains(filtroNormalizado);
+        } else if (opcao == 6) {
+            return normalizarTexto(campo).contains(filtroNormalizado);
+        }
+        return true;
     }
 }
