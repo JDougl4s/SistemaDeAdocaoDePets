@@ -307,4 +307,68 @@ public class PetService {
         }
         PetRepository.atualizar(pet);
     }
+
+    public static void deletarPet(Scanner sc) {List<PetArquivo> petsCadastrados = PetRepository.listarTodos();
+        if (petsCadastrados.isEmpty()) {
+            System.out.println("Nenhum pet cadastrado ainda. Utilize a opção 1 do menu para cadastrar o primeiro.");
+            return;
+        }
+        List<PetArquivo> petsEncontrados = filtrarPets(petsCadastrados, MenuService.menuCriterios(sc));
+
+        if (petsEncontrados.isEmpty()) {
+            System.out.println("Nenhum pet encontrado com os critérios informados.");
+            return;
+        } else {
+            System.out.println("========== PETS ENCONTRADOS ==========");
+            for (int i = 0; i < petsEncontrados.size(); i++) {
+                System.out.println(i + 1 + ". " + petsEncontrados.get(i).getDadosPets().toString());
+            }
+        }
+
+        PetArquivo pet;
+        while (true) {
+            System.out.println("=======================================");
+            System.out.println("--> Escolha pelo índice - índice 0 retornar ao menu <--");
+            System.out.print("Qual pet deseja excluir: ");
+
+            try {
+                int opcao1 = Integer.parseInt(sc.nextLine().trim());
+                if (opcao1 > petsEncontrados.size() || opcao1 < 0) {
+                    throw new OpcaoInvalidaException("Erro: O pet escolhido nao foi listado");
+                }
+                if (opcao1 == 0) {
+                    return;
+                }
+                pet = petsEncontrados.get(opcao1 - 1);
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("Erro: Entrada inválida! Digite apenas números.");
+            } catch (OpcaoInvalidaException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+        System.out.println("=================== PET ESCOLHIDO ===================");
+        System.out.println(pet.getDadosPets().toString());
+
+        while (true) {
+            try {
+                System.out.print("Tem certeza que deseja excluir? (Sim/Não): ");
+                String opcao = sc.nextLine().trim();
+
+                if (opcao.equalsIgnoreCase("SIM")) {
+                    PetRepository.deletar(pet);
+                    System.out.println("Pet excluído com sucesso.");
+                    break;
+                } else if (opcao.equalsIgnoreCase("NÃO") || opcao.equalsIgnoreCase("NAO")) {
+                    System.out.println("Exclusão cancelada.");
+                    break;
+                } else {
+                    throw new OpcaoInvalidaException("Erro: Opção incorreta, escolha Sim ou Não.");
+                }
+            } catch (OpcaoInvalidaException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
 }

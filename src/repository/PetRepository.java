@@ -144,4 +144,13 @@ public class PetRepository {
         return pets;
     }
 
+    public static void deletar(PetArquivo pet) {
+        Path caminhoArquivo = pet.getPathArquivo();
+
+        try {
+            Files.deleteIfExists(caminhoArquivo);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

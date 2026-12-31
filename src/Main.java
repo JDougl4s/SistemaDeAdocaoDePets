@@ -45,6 +45,7 @@ public class Main {
                     PetService.alterarPet(sc);
                     break;
                 case 3:
+                    PetService.deletarPet(sc);
                     break;
                 case 4:
                     PetService.listarPets();
