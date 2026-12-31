@@ -3,6 +3,7 @@ package service;
 import enums.SexoPet;
 import enums.TipoPet;
 import exceptions.DadosInvalidoException;
+import exceptions.OpcaoInvalidaException;
 import model.Endereco;
 import model.Pet;
 import model.PetArquivo;
@@ -108,10 +109,8 @@ public class PetService {
             System.out.println("Nenhum pet encontrado com os critérios informados.");
         } else {
             System.out.println("========== PETS ENCONTRADOS ==========");
-            int cont = 1;
-            for (PetArquivo pet : petsEncontrados) {
-                System.out.println(cont + ". " + pet.getDadosPets().toString());
-                cont++;
+            for (int i = 0; i < petsEncontrados.size(); i++) {
+                System.out.println(i + 1 + ". " + petsEncontrados.get(i).getDadosPets().toString());
             }
         }
     }
@@ -180,6 +179,7 @@ public class PetService {
         return petsEncontrados;
     }
 
+
     private static String normalizarTexto(String texto) {
         if (texto == null) {
             return "";
@@ -201,5 +201,110 @@ public class PetService {
             return normalizarTexto(campo).contains(filtroNormalizado);
         }
         return true;
+    }
+
+    public static void alterarPet(Scanner sc) {
+        List<PetArquivo> petsCadastrados = PetRepository.listarTodos();
+        if (petsCadastrados.isEmpty()) {
+            System.out.println("Nenhum pet cadastrado ainda. Utilize a opção 1 do menu para cadastrar o primeiro.");
+            return;
+        }
+        List<PetArquivo> petsEncontrados = filtrarPets(petsCadastrados, MenuService.menuCriterios(sc));
+
+        if (petsEncontrados.isEmpty()) {
+            System.out.println("Nenhum pet encontrado com os critérios informados.");
+            return;
+        } else {
+            System.out.println("========== PETS ENCONTRADOS ==========");
+            for (int i = 0; i < petsEncontrados.size(); i++) {
+                System.out.println(i + 1 + ". " + petsEncontrados.get(i).getDadosPets().toString());
+            }
+        }
+
+        PetArquivo pet;
+        String nomeAntigo;
+        while (true) {
+            System.out.println("=======================================");
+            System.out.println("--> Escolha pelo índice - índice 0 retornar ao menu <--");
+            System.out.print("Qual pet deseja alterar: ");
+
+            try {
+                int opcao1 = Integer.parseInt(sc.nextLine().trim());
+                if (opcao1 > petsEncontrados.size() || opcao1 < 0) {
+                    throw new OpcaoInvalidaException("Erro: O pet escolhido nao foi listado");
+                }
+                if (opcao1 == 0) {
+                    return;
+                }
+                pet = petsEncontrados.get(opcao1 - 1);
+                nomeAntigo = petsEncontrados.get(opcao1 - 1).getDadosPets().getNomeCompleto();
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("Erro: Entrada inválida! Digite apenas números.");
+            } catch (OpcaoInvalidaException e) {
+                System.out.println(e.getMessage());
+            }
+
+        }
+
+        System.out.println("=================== PET ESCOLHIDO ===================");
+        System.out.println(pet.getDadosPets().toString());
+
+        int opcao2;
+        boolean loop = true;
+        while (loop) {
+            System.out.println("================ DADOS PARA ALTERAR =================");
+            System.out.println("1 - Nome ou Sobrenome");
+            System.out.println("2 - Idade");
+            System.out.println("3 - Peso");
+            System.out.println("4 - Raça");
+            System.out.println("5 - Endereço");
+            System.out.println("6 - Concluir alterações");
+            System.out.println("0 - Cancelar");
+            System.out.print("Escolha um desses critérios: ");
+            opcao2 = Utils.verificarOpcao(sc.nextLine(), 0, 6);
+
+            try {
+                switch (opcao2) {
+                    case 1:
+                        System.out.print("Faca sua alteração: ");
+                        String[] nomeCompleto = PetValidator.validarNomeSobrenome(sc.nextLine());
+                        pet.getDadosPets().setNome(nomeCompleto[0]);
+                        pet.getDadosPets().setSobrenome(nomeCompleto[1]);
+                        break;
+                    case 2:
+                        System.out.print("Faca sua alteração: ");
+                        pet.getDadosPets().setIdade(PetValidator.validarIdade(sc.nextLine()));
+                        break;
+                    case 3:
+                        System.out.print("Faca sua alteração: ");
+                        pet.getDadosPets().setPeso(PetValidator.validarPeso(sc.nextLine()));
+                        break;
+                    case 4:
+                        System.out.print("Faca sua alteração: ");
+                        pet.getDadosPets().setRaca(PetValidator.validarRaca(sc.nextLine()));
+                        break;
+                    case 5:
+                        System.out.print("Qual a rua: ");
+                        String rua = sc.nextLine();
+                        System.out.print("Qual o número: ");
+                        String numero = sc.nextLine();
+                        System.out.print("Qual a cidade: ");
+                        String cidade = sc.nextLine();
+                        pet.getDadosPets().setEndereco(PetValidator.validarEndereco(rua, numero, cidade));
+                        break;
+                    case 6:
+                        System.out.println("Nome antigo: "+ nomeAntigo+" - Nome Atual: "+pet.getDadosPets().getNomeCompleto());
+                        System.out.println("Alterações concluídas.");
+                        loop = false;
+                        break;
+                    case 0:
+                        return;
+                }
+            } catch (DadosInvalidoException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+        PetRepository.atualizar(pet);
     }
 }

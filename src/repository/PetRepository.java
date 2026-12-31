@@ -28,6 +28,31 @@ public class PetRepository {
         }
     }
 
+    public static void atualizar(PetArquivo petArquivo) {
+        Path caminhoAntigo = petArquivo.getPathArquivo();
+        String nomeArquivoAntigo = caminhoAntigo.getFileName().toString();
+        String dateTimeRecortada = nomeArquivoAntigo.split("-")[0];
+
+        String novoNomeArquivo = gerarNomeArquivo(petArquivo.getDadosPets(), dateTimeRecortada);
+
+        if (nomeArquivoAntigo.equalsIgnoreCase(novoNomeArquivo)) {
+            try (BufferedWriter bw = Files.newBufferedWriter(caminhoAntigo, StandardCharsets.UTF_8)) {
+                bw.write(petArquivo.getDadosPets().formatarParaArquivo());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        } else {
+            Path caminhoNovo = obterDiretorio(ConstantUtils.PATH_PETS_CADASTRADOS).resolve(novoNomeArquivo);
+            try {
+                try (BufferedWriter bw = Files.newBufferedWriter(caminhoNovo, StandardCharsets.UTF_8)) {
+                    bw.write(petArquivo.getDadosPets().formatarParaArquivo());
+                }
+                Files.deleteIfExists(caminhoAntigo);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
     private static Path obterDiretorio(String path) {
         Path diretorio = Path.of(path);
 
@@ -48,6 +73,10 @@ public class PetRepository {
         String nomeCompletoFormat = dadosPet.getNomeCompleto().replaceAll("\\s+", "").toUpperCase();
 
         return nowFormat + "-" + nomeCompletoFormat + ".TXT";
+    }
+    private static String gerarNomeArquivo(Pet dadosPet,String dataFormatada ) {
+        String nomeCompletoFormat = dadosPet.getNomeCompleto().replaceAll("\\s+", "").toUpperCase();
+        return dataFormatada+ "-" + nomeCompletoFormat + ".TXT";
     }
 
     private static PetArquivo leituraArquivo(Path pathArquivoPet) {

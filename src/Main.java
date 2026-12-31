@@ -42,6 +42,7 @@ public class Main {
                     PetService.cadastrarPet(sc);
                     break;
                 case 2:
+                    PetService.alterarPet(sc);
                     break;
                 case 3:
                     break;

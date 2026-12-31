@@ -110,6 +110,11 @@ public class MenuService {
     }
 
 
+    public static void menuAlterar(){
+
+    }
+
+
     private static String valorCriterio(int criterio, Scanner sc) {
 
         boolean solicitarNovamente = true;
@@ -151,5 +156,7 @@ public class MenuService {
         return valor;
 
     }
+
+
 }
 

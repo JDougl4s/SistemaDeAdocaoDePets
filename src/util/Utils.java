@@ -58,6 +58,7 @@ public class Utils {
         return -1;
     }
 
+
     public static void verificarCriterios(int primeiroCriterio, int segundoCriterio){
         if (segundoCriterio == primeiroCriterio){
             throw new OpcaoInvalidaException("Erro: Esse critério ja foi escolhido, tente outro");

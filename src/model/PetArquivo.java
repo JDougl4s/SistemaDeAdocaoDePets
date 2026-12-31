@@ -26,4 +26,5 @@ public class PetArquivo {
     public void setPathArquivo(Path pathArquivo) {
         this.pathArquivo = pathArquivo;
     }
+
 }
